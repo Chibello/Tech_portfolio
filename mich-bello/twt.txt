@@ -1,0 +1,1 @@
+ln -s /home/michbel1/mich-bello/media /home/michbel1/public_html/media

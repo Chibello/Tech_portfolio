@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% if profile %}{{ profile.name }} - Portfolio{% else %}My Portfolio{% endif %}{% endblock %}</title>
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+            --accent-color: #f093fb;
+            --dark-color: #2d3748;
+            --light-color: #f8f9fa;
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: #ffffff;
+        }
+        
+
+/* Desktop Navigation Base */
+
+.desktop-nav {
+    padding: 1.5rem 0;
+    transition: all 0.4s ease;
+    z-index: 1000;
+}
+
+.desktop-nav.scrolled {
+    padding: 1rem 0;
+}
+
+/* Light Navbar Style */
+.desktop-nav.light-style {
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.desktop-nav.light-style.scrolled {
+    background: rgba(255, 255, 255, 0.98) !important;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.desktop-nav.light-style .nav-link {
+    color: #333 !important;
+}
+
+.desktop-nav.light-style .nav-link::after {
+    background: var(--primary-color);
+}
+
+.desktop-nav.light-style .navbar-brand {
+    color: #333 !important;
+}
+
+/* Glass Navbar Style */
+.desktop-nav.glass-style {
+    background: rgba(255, 255, 255, 0.1) !important;
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.desktop-nav.glass-style.scrolled {
+    background: rgba(255, 255, 255, 0.15) !important;
+    backdrop-filter: blur(25px);
+}
+
+.desktop-nav.glass-style .nav-link {
+    color: white !important;
+}
+
+.desktop-nav.glass-style .nav-link::after {
+    background: white;
+}
+
+.desktop-nav.glass-style .navbar-brand {
+    color: white !important;
+}
+
+/* Gradient Navbar Style */
+.desktop-nav.gradient-style {
+    background: var(--gradient) !important;
+    backdrop-filter: blur(20px);
+    border-bottom: none;
+}
+
+.desktop-nav.gradient-style.scrolled {
+    background: var(--gradient) !important;
+    backdrop-filter: blur(25px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.desktop-nav.gradient-style .nav-link {
+    color: white !important;
+}
+
+.desktop-nav.gradient-style .nav-link::after {
+    background: white;
+}
+
+.desktop-nav.gradient-style .navbar-brand {
+    color: white !important;
+}
+
+/* Style Toggle */
+/*.nav-style-toggle {
+    position: absolute;
+    right: 100px;
+    top: 50%;
+    transform: translateY(-50%);
+}*/
+
+.nav-style-toggle {
+    position: relative;
+    margin-left: 20px; 
+    
+}
+
+@media (max-width: 768px) {
+    .nav-style-toggle {
+        margin-left: 0;
+        order: 2;
+    }
+}
+
+
+.nav-style-toggle .btn-group {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 25px;
+    padding: 2px;
+    backdrop-filter: blur(10px);
+}
+
+.nav-style-toggle .btn {
+    border: none;
+    border-radius: 20px;
+    padding: 5px 10px;
+    font-size: 0.8rem;
+    transition: all 0.3s ease;
+}
+
+.nav-style-toggle .btn-check:checked + .btn {
+    background: var(--primary-color);
+    color: white;
+}
+
+/* Navbar Links */
+.nav-link {
+    position: relative;
+    margin: 0 0.5rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+/* Mobile responsive for toggle */
+@media (max-width: 768px) {
+    .nav-style-toggle {
+        position: static;
+        transform: none;
+        margin-right: 1rem;
+    }
+    
+    .navbar-toggler {
+        order: 3;
+    }
+    
+    .nav-style-toggle {
+        order: 2;
+    }
+    
+    .navbar-brand {
+        order: 1;
+    }
+}
+
+
+        /* Desktop Navigation */
+        .desktop-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 1rem 0;
+            transition: all 0.4s ease;
+        }
+        
+        .desktop-nav.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 0.5rem 0;
+        }
+        
+        .nav-link {
+            position: relative;
+            margin: 0 0.5rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            color: #333;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        
+
+/* Mobile Navbar Toggle Button */
+
+.mobile-nav-toggle {
+    position: fixed;
+    top: 20px;
+    right: 100px;
+    z-index: 1000;
+    background: var(--gradient);
+    border: none;
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.mobile-nav-toggle:hover {
+    transform: scale(1.1);
+}
+
+/* Mobile Navbar (Slides from left) */
+.mobile-navbar-slide {
+    position: fixed;
+    top: 0;
+    left: -320px;
+    width: 320px;
+    height: 90vh;
+    background: var(--gradient);
+    z-index: 1050;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.mobile-navbar-slide.open {
+    left: 0;
+}
+
+/* Mobile Nav Header */
+.mobile-nav-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.mobile-nav-brand {
+    color: white;
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.mobile-nav-close {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.mobile-nav-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+}
+
+/* Mobile Nav Profile */
+.mobile-nav-profile {
+    display: flex;
+    align-items: center;
+    padding: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.mobile-nav-image {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-right: 1rem;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+}
+
+.mobile-nav-image img,
+.mobile-nav-image div {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.mobile-nav-info h4 {
+    color: white;
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.mobile-nav-info p {
+    color: rgba(255, 255, 255, 0.8);
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+/* Mobile Nav Menu */
+.mobile-nav-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex: 1;
+}
+
+.mobile-nav-link {
+    display: flex;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    color: white;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border-left: 4px solid transparent;
+}
+
+.mobile-nav-link:hover,
+.mobile-nav-link.active {
+    background: rgba(255, 255, 255, 0.1);
+    border-left-color: white;
+    padding-left: 2rem;
+}
+
+.mobile-nav-link i {
+    width: 20px;
+    margin-right: 1rem;
+    font-size: 1.1rem;
+}
+
+.mobile-nav-divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.2);
+    margin: 0.5rem 1.5rem;
+}
+
+/* Mobile Nav Footer */
+.mobile-nav-footer {
+    padding: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.mobile-nav-social {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.social-icon {
+    color: white;
+    font-size: 1.3rem;
+    transition: all 0.3s ease;
+}
+
+.social-icon:hover {
+    color: rgba(255, 255, 255, 0.8);
+    transform: translateY(-2px);
+}
+
+/* Overlay */
+.mobile-nav-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+    z-index: 1040;
+    display: none;
+}
+
+.mobile-nav-overlay.active {
+    display: block;
+}
+
+/* Show on mobile only */
+@media (max-width: 768px) {
+    .mobile-nav-toggle {
+        display: flex;
+    }
+}
+
+/* Hide on desktop */
+@media (min-width: 769px) {
+    .mobile-nav-toggle,
+    .mobile-navbar-slide,
+    .mobile-nav-overlay {
+        display: none !important;
+    }
+}
+
+
+        
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+        
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Floating Elements */
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .floating-element {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .floating-element:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .floating-element:nth-child(2) {
+            width: 120px;
+            height: 120px;
+            top: 60%;
+            left: 80%;
+            animation-delay: 2s;
+        }
+        
+        .floating-element:nth-child(3) {
+            width: 60px;
+            height: 60px;
+            top: 80%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: var(--gradient);
+            overflow: hidden;
+            padding-top: 80px;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-bg-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><polygon fill="rgba(255,255,255,0.05)" points="0,1000 1000,0 1000,1000"/></svg>');
+            animation: patternMove 20s linear infinite;
+        }
+        
+        @keyframes patternMove {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(-1000px); }
+        }
+        
+        /* Animated Text */
+        .animated-text {
+            background: linear-gradient(135deg, #fff 0%, #f0f0f0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: textShine 3s ease-in-out infinite alternate;
+        }
+        
+        @keyframes textShine {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+        
+        /* Cards */
+        .animated-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .animated-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        /* Section Styles */
+        .section-padding {
+            padding: 100px 0;
+            position: relative;
+        }
+        
+        .section-title {
+            font-weight: 800;
+            margin-bottom: 3rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Buttons */
+        .btn-animated {
+            position: relative;
+            overflow: hidden;
+            border: none;
+            background: var(--gradient-2);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            transform: translateY(0);
+        }
+        
+        .btn-animated:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        
+        
+    </style>
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg"></div>
+    
+    <!-- Floating Elements -->
+    <div class="floating-elements">
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+    </div>
+    
+        <!-- Desktop Navigation with Style Toggle -->
+    <nav class="desktop-nav navbar navbar-expand-lg navbar-light fixed-top" id="desktopNav">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3" href="{% url 'home' %}">
+                {% if profile %}{{ profile.name }}{% else %}Portfolio{% endif %}
+            </a>
+            
+            <!-- Style Toggle -->
+            <div class="nav-style-toggle">
+                <div class="btn-group" role="group">
+                    <input type="radio" class="btn-check" name="navStyle" id="lightStyle" autocomplete="off" checked>
+                    <label class="btn btn-outline-secondary btn-sm" for="lightStyle" title="Light Navbar">
+                        <i class="fas fa-sun"></i>
+                    </label>
+                    
+                    <input type="radio" class="btn-check" name="navStyle" id="glassStyle" autocomplete="off">
+                    <label class="btn btn-outline-secondary btn-sm" for="glassStyle" title="Glass Navbar">
+                        <i class="fas fa-mountain"></i>
+                    </label>
+                </div>
+            </div>
+            <div class="collapse navbar-collapse">
+    <ul class="navbar-nav ms-auto">
+
+        <li class="nav-item">
+            <a class="nav-link" href="{% url 'home' %}">Home</a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" href="{% url 'about' %}">About</a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" href="{% url 'project_list' %}">Projects</a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" href="{% url 'blog:post_list' %}">Blog</a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" href="{% url 'contact' %}">Contact</a>
+        </li>
+        
+<!--
+        {% if user.is_authenticated %}
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                    <i class="fas fa-user me-1"></i>{{ user.username }}
+                </a>
+
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="{% url 'profile' %}">Profile</a></li>
+
+                    {% if user.is_staff %}
+                        <li><a class="dropdown-item" href="{% url 'admin:index' %}">Admin</a></li>
+                    {% endif %}
+
+                    <li><hr class="dropdown-divider"></li>
+
+                    <li><a class="dropdown-item" href="{% url 'logout' %}">Logout</a></li>
+                </ul>
+            </li>
+        {% else %}
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'login' %}">Login</a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'register' %}">Register</a>
+            </li>
+        {% endif %}-->
+    </ul>
+</div>
+
+            </div>
+        </div>
+    </nav>
+
+<!--end of desktop navbar-->
+
+    <!-- Mobile Navbar Toggle Button -->
+<button class="mobile-nav-toggle" id="mobileNavToggle">
+    <i class="fas fa-bars"></i>
+</button>
+
+<!-- Mobile Navbar (Slides in from side) -->
+<nav class="mobile-navbar-slide" id="mobileNavbar">
+    <div class="mobile-nav-header">
+        <a href="{% url 'home' %}" class="mobile-nav-brand">
+            <i class="fas fa-code me-2"></i>
+            {% if profile %}{{ profile.name }}{% else %}Portfolio{% endif %}
+        </a>
+        <button class="mobile-nav-close" id="mobileNavClose">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+    
+    <div class="mobile-nav-profile">
+        <div class="mobile-nav-image">
+            {% if profile and profile.profile_image %}
+            <img src="{{ profile.profile_image.url }}" alt="{{ profile.name }}" class="rounded-circle">
+            {% else %}
+            <div class="rounded-circle bg-light d-flex align-items-center justify-content-center">
+                <i class="fas fa-user text-primary"></i>
+            </div>
+            {% endif %}
+        </div>
+        <div class="mobile-nav-info">
+            <h4>{{ profile.name|default:"Your Name" }}</h4>
+            <p>{{ profile.title|default:"Full Stack Developer" }}</p>
+        </div>
+    </div>
+    
+    <ul class="mobile-nav-menu">
+        <li>
+            <a href="{% url 'home' %}" class="mobile-nav-link {% if request.path == '/' %}active{% endif %}">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+        </li>
+        <li>
+            <a href="{% url 'about' %}" class="mobile-nav-link {% if request.path == '/about/' %}active{% endif %}">
+                <i class="fas fa-user"></i>
+                <span>About</span>
+            </a>
+        </li>
+        <li>
+            <a href="{% url 'project_list' %}" class="mobile-nav-link {% if 'projects' in request.path %}active{% endif %}">
+                <i class="fas fa-briefcase"></i>
+                <span>Projects</span>
+            </a>
+        </li>
+        <li>
+            <a href="{% url 'blog:post_list' %}" class="mobile-nav-link {% if 'blog' in request.path %}active{% endif %}">
+                <i class="fas fa-blog"></i>
+                <span>Blog</span>
+            </a>
+        </li>
+        <li>
+            <a href="{% url 'contact' %}" class="mobile-nav-link {% if 'contact' in request.path %}active{% endif %}">
+                <i class="fas fa-envelope"></i>
+                <span>Contact</span>
+            </a>
+        </li>
+        
+        <!-- Auth Links --><!--
+        {% if user.is_authenticated %}
+        <li class="mobile-nav-divider"></li>
+        <li>
+            <a href="{% url 'profile' %}" class="mobile-nav-link">
+                <i class="fas fa-user-circle"></i>
+                <span>Profile</span>
+            </a>
+        </li>
+        <li>
+            <a href="{% url 'admin:index' %}" class="mobile-nav-link">
+                <i class="fas fa-cog"></i>
+                <span>Admin</span>
+            </a>
+        </li>
+        <li>
+            <a href="{% url 'logout' %}" class="mobile-nav-link">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </li>
+        {% else %}
+        <li class="mobile-nav-divider"></li>
+        <li>
+            <a href="{% url 'login' %}" class="mobile-nav-link">
+                <i class="fas fa-sign-in-alt"></i>
+                <span>Login</span>
+            </a>
+        </li>
+        <li>
+            <a href="{% url 'register' %}" class="mobile-nav-link">
+                <i class="fas fa-user-plus"></i>
+                <span>Register</span>
+            </a>
+        </li>
+        {% endif %}-->
+    </ul>
+    
+    <div class="mobile-nav-footer">
+        <div class="mobile-nav-social">
+            {% if profile and profile.github_url %}
+            <a href="{{ profile.github_url }}" class="social-icon" target="_blank">
+                <i class="fab fa-github"></i>
+            </a>
+            {% endif %}
+            {% if profile and profile.linkedin_url %}
+            <a href="{{ profile.linkedin_url }}" class="social-icon" target="_blank">
+                <i class="fab fa-linkedin"></i>
+            </a>
+            {% endif %}
+            {% if profile and profile.twitter_url %}
+            <a href="{{ profile.twitter_url }}" class="social-icon" target="_blank">
+                <i class="fab fa-twitter"></i>
+            </a>
+            {% endif %}
+        </div>
+    </div>
+</nav>
+
+<!-- Overlay -->
+<div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+    
+        <div class="sidebar-social">
+            {% if profile and profile.github_url %}
+            <a href="{{ profile.github_url }}" class="social-link" target="_blank">
+                <i class="fab fa-github"></i>
+            </a>
+            {% endif %}
+            {% if profile and profile.linkedin_url %}
+            <a href="{{ profile.linkedin_url }}" class="social-link" target="_blank">
+                <i class="fab fa-linkedin"></i>
+            </a>
+            {% endif %}
+            {% if profile and profile.twitter_url %}
+            <a href="{{ profile.twitter_url }}" class="social-link" target="_blank">
+                <i class="fab fa-twitter"></i>
+            </a>
+            {% endif %}
+        </div>
+    </aside>
+
+    <!-- Sidebar Toggle -->
+    <button class="sidebar-toggle" id="sidebarToggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Messages -->
+    {% if messages %}
+    <div class="container mt-5 pt-5">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show mt-3">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Main Content -->
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6">
+                    <h5>{% if profile %}{{ profile.name }}{% else %}My Portfolio{% endif %}</h5>
+                    <p class="text-muted">{% if profile %}{{ profile.title }}{% else %}Full Stack Developer{% endif %}</p>
+                </div>
+                <div class="col-lg-6 text-lg-end">
+                    <div class="social-links">
+                        {% if profile and profile.github_url %}
+                        <a href="{{ profile.github_url }}" class="text-white me-3">
+                            <i class="fab fa-github fa-lg"></i>
+                        </a>
+                        {% endif %}
+                        {% if profile and profile.linkedin_url %}
+                        <a href="{{ profile.linkedin_url }}" class="text-white me-3">
+                            <i class="fab fa-linkedin fa-lg"></i>
+                        </a>
+                        {% endif %}
+                        {% if profile and profile.twitter_url %}
+                        <a href="{{ profile.twitter_url }}" class="text-white">
+                            <i class="fab fa-twitter fa-lg"></i>
+                        </a>
+                        {% endif %}
+                    </div>
+                    <p class="text-muted mt-3">&copy; {% now "Y" %} {% if profile %}{{ profile.name }}{% else %}My Portfolio{% endif %}. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.desktop-nav');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile sidebar functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const sidebar = document.getElementById('mobileSidebar');
+            const sidebarToggle = document.getElementById('sidebarToggle');
+            const sidebarOverlay = document.getElementById('sidebarOverlay');
+            
+            function toggleSidebar() {
+                sidebar.classList.toggle('open');
+                sidebarOverlay.classList.toggle('active');
+                document.body.style.overflow = sidebar.classList.contains('open') ? 'hidden' : '';
+            }
+            
+            sidebarToggle.addEventListener('click', toggleSidebar);
+            sidebarOverlay.addEventListener('click', toggleSidebar);
+            
+            // Close sidebar when clicking on links
+            document.querySelectorAll('.sidebar-link').forEach(link => {
+                link.addEventListener('click', toggleSidebar);
+            });
+        });
+
+        // Navbar Style Switcher
+document.addEventListener('DOMContentLoaded', function() {
+    const desktopNav = document.getElementById('desktopNav');
+    const lightStyleRadio = document.getElementById('lightStyle');
+    const glassStyleRadio = document.getElementById('glassStyle');
+    
+    // Load saved style from localStorage
+    const savedStyle = localStorage.getItem('navbarStyle') || 'light-style';
+    applyNavbarStyle(savedStyle);
+    
+    // Set the correct radio button
+    if (savedStyle === 'light-style') {
+        lightStyleRadio.checked = true;
+    } else if (savedStyle === 'glass-style') {
+        glassStyleRadio.checked = true;
+    }
+    
+    // Light style event
+    lightStyleRadio.addEventListener('change', function() {
+        if (this.checked) {
+            applyNavbarStyle('light-style');
+            localStorage.setItem('navbarStyle', 'light-style');
+        }
+    });
+    
+    // Glass style event
+    glassStyleRadio.addEventListener('change', function() {
+        if (this.checked) {
+            applyNavbarStyle('glass-style');
+            localStorage.setItem('navbarStyle', 'glass-style');
+        }
+    });
+    
+    function applyNavbarStyle(style) {
+        // Remove all style classes
+        desktopNav.classList.remove('light-style', 'glass-style', 'gradient-style');
+        
+        // Add the selected style
+        desktopNav.classList.add(style);
+        
+        // Update toggle buttons active state
+        updateToggleButtons(style);
+    }
+    
+    function updateToggleButtons(style) {
+        const buttons = document.querySelectorAll('.nav-style-toggle .btn');
+        buttons.forEach(btn => {
+            btn.classList.remove('active');
+        });
+        
+        if (style === 'light-style') {
+            lightStyleRadio.checked = true;
+        } else if (style === 'glass-style') {
+            glassStyleRadio.checked = true;
+        }
+    }
+    
+    // Scroll effect for all styles
+    window.addEventListener('scroll', function() {
+        if (window.scrollY > 100) {
+            desktopNav.classList.add('scrolled');
+        } else {
+            desktopNav.classList.remove('scrolled');
+        }
+    });
+});
+
+
+        // Your existing animations...
+
+        
+        // Page load animations
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            checkScroll();
+            
+            // Observe elements for animation
+            document.querySelectorAll('.fade-in').forEach(element => {
+                observer.observe(element);
+            });
+            
+            // Add loading animation to buttons
+            document.querySelectorAll('.btn-animated').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    const originalText = this.innerHTML;
+                    this.innerHTML = '<div class="loading-spinner"></div>';
+                    
+                    setTimeout(() => {
+                        this.innerHTML = originalText;
+                    }, 2000);
+                });
+            });
+        });
+
+        // Scroll event listener
+        window.addEventListener('scroll', checkScroll);
+        
+        // Parallax effect
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const parallaxElements = document.querySelectorAll('.parallax');
+            
+            parallaxElements.forEach(element => {
+                const speed = element.dataset.speed || 0.5;
+                element.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+
+        // Typing effect
+        function typeWriter(element, text, speed = 100) {
+            let i = 0;
+            element.innerHTML = '';
+            
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            type();
+        }
+
+        // Initialize typing effect on elements with class 'typewriter'
+        document.querySelectorAll('.typewriter').forEach(element => {
+            const text = element.getAttribute('data-text');
+            if (text) {
+                typeWriter(element, text);
+            }
+        });
+
+         // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('navbar-scrolled');
+            } else {
+                navbar.classList.remove('navbar-scrolled');
+            }
+        });
+
+        // Create particles
+        function createParticles() {
+            const container = document.getElementById('particles-container');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                const size = Math.random() * 5 + 1;
+                const left = Math.random() * 100;
+                const animationDuration = Math.random() * 20 + 10;
+                const animationDelay = Math.random() * 20;
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${left}%`;
+                particle.style.animationDuration = `${animationDuration}s`;
+                particle.style.animationDelay = `${animationDelay}s`;
+                
+                container.appendChild(particle);
+            }
+        }
+
+        // Scroll animations
+        function checkScroll() {
+            const elements = document.querySelectorAll('.fade-in');
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+
+        // Animate skill bars when in view
+        function animateSkillBars() {
+            const skillBars = document.querySelectorAll('.skill-progress');
+            skillBars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0';
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 100);
+            });
+        }
+    
+        // Mobile Navbar Toggle
+document.addEventListener('DOMContentLoaded', function() {
+    const mobileNavToggle = document.getElementById('mobileNavToggle');
+    const mobileNavbar = document.getElementById('mobileNavbar');
+    const mobileNavClose = document.getElementById('mobileNavClose');
+    const mobileNavOverlay = document.getElementById('mobileNavOverlay');
+    
+    function toggleMobileNav() {
+        mobileNavbar.classList.toggle('open');
+        mobileNavOverlay.classList.toggle('active');
+        document.body.style.overflow = mobileNavbar.classList.contains('open') ? 'hidden' : '';
+    }
+    
+    if (mobileNavToggle) {
+        mobileNavToggle.addEventListener('click', toggleMobileNav);
+    }
+    
+    if (mobileNavClose) {
+        mobileNavClose.addEventListener('click', toggleMobileNav);
+    }
+    
+    if (mobileNavOverlay) {
+        mobileNavOverlay.addEventListener('click', toggleMobileNav);
+    }
+    
+    // Close when clicking on links
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', function() {
+            setTimeout(toggleMobileNav, 300);
+        });
+    });
+});
+
+
+    </script>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

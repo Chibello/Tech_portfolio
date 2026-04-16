@@ -1,0 +1,158 @@
+Traceback (most recent call last):
+  File "/home/michbel1/mich-bello/passenger_wsgi.py", line 5, in <module>
+    from portfolio.wsgi import application
+  File "/home/michbel1/mich-bello/portfolio/wsgi.py", line 12, in <module>
+    from django.core.wsgi import get_wsgi_application
+ModuleNotFoundError: No module named 'django'
+Traceback (most recent call last):
+  File "/home/michbel1/mich-bello/passenger_wsgi.py", line 5, in <module>
+    from portfolio.wsgi import application
+  File "/home/michbel1/mich-bello/portfolio/wsgi.py", line 12, in <module>
+    from django.core.wsgi import get_wsgi_application
+ModuleNotFoundError: No module named 'django'
+[UID:4988][2384477] Child process with pid: 2384496 was killed by signal: 15, core dumped: no
+Traceback (most recent call last):
+  File "/home/michbel1/mich-bello/passenger_wsgi.py", line 5, in <module>
+    from portfolio.wsgi import application
+  File "/home/michbel1/mich-bello/portfolio/wsgi.py", line 12, in <module>
+    from django.core.wsgi import get_wsgi_application
+ModuleNotFoundError: No module named 'django'
+[UID:4988][2384477] Child process with pid: 2384503 was killed by signal: 15, core dumped: no
+Traceback (most recent call last):
+  File "/home/michbel1/mich-bello/passenger_wsgi.py", line 5, in <module>
+    from portfolio.wsgi import application
+  File "/home/michbel1/mich-bello/portfolio/wsgi.py", line 12, in <module>
+    from django.core.wsgi import get_wsgi_application
+ModuleNotFoundError: No module named 'django'
+[UID:4988][2384477] Child process with pid: 2386758 was killed by signal: 15, core dumped: no
+Traceback (most recent call last):
+  File "/home/michbel1/mich-bello/passenger_wsgi.py", line 5, in <module>
+    from portfolio.wsgi import application
+  File "/home/michbel1/mich-bello/portfolio/wsgi.py", line 12, in <module>
+    from django.core.wsgi import get_wsgi_application
+ModuleNotFoundError: No module named 'django'
+[UID:4988][2384477] Child process with pid: 2386834 was killed by signal: 15, core dumped: no
+Traceback (most recent call last):
+  File "/home/michbel1/mich-bello/passenger_wsgi.py", line 5, in <module>
+    from portfolio.wsgi import application
+  File "/home/michbel1/mich-bello/portfolio/wsgi.py", line 12, in <module>
+    from django.core.wsgi import get_wsgi_application
+ModuleNotFoundError: No module named 'django'
+[UID:4988][2384477] Child process with pid: 2387837 was killed by signal: 15, core dumped: no
+Traceback (most recent call last):
+  File "/home/michbel1/mich-bello/passenger_wsgi.py", line 5, in <module>
+    from portfolio.wsgi import application
+  File "/home/michbel1/mich-bello/portfolio/wsgi.py", line 12, in <module>
+    from django.core.wsgi import get_wsgi_application
+ModuleNotFoundError: No module named 'django'
+[UID:4988][2384477] Child process with pid: 2387922 was killed by signal: 15, core dumped: no
+Traceback (most recent call last):
+  File "/home/michbel1/mich-bello/passenger_wsgi.py", line 5, in <module>
+    from portfolio.wsgi import application
+  File "/home/michbel1/mich-bello/portfolio/wsgi.py", line 12, in <module>
+    from django.core.wsgi import get_wsgi_application
+ModuleNotFoundError: No module named 'django'
+[UID:4988][2384477] Child process with pid: 2392033 was killed by signal: 15, core dumped: no
+Traceback (most recent call last):
+  File "/home/michbel1/mich-bello/passenger_wsgi.py", line 5, in <module>
+    from portfolio.wsgi import application
+  File "/home/michbel1/mich-bello/portfolio/wsgi.py", line 12, in <module>
+    from django.core.wsgi import get_wsgi_application
+ModuleNotFoundError: No module named 'django'
+[UID:4988][2384477] Child process with pid: 2392037 was killed by signal: 15, core dumped: no
+Traceback (most recent call last):
+  File "/home/michbel1/mich-bello/passenger_wsgi.py", line 5, in <module>
+    from portfolio.wsgi import application
+  File "/home/michbel1/mich-bello/portfolio/wsgi.py", line 12, in <module>
+    from django.core.wsgi import get_wsgi_application
+ModuleNotFoundError: No module named 'django'
+Traceback (most recent call last):
+  File "/home/michbel1/mich-bello/passenger_wsgi.py", line 5, in <module>
+    from portfolio.wsgi import application
+  File "/home/michbel1/mich-bello/portfolio/wsgi.py", line 12, in <module>
+    from django.core.wsgi import get_wsgi_application
+ModuleNotFoundError: No module named 'django'
+[UID:4988][2392079] Child process with pid: 2392115 was killed by signal: 15, core dumped: no
+Traceback (most recent call last):
+  File "/home/michbel1/mich-bello/passenger_wsgi.py", line 5, in <module>
+    from portfolio.wsgi import application
+  File "/home/michbel1/mich-bello/portfolio/wsgi.py", line 12, in <module>
+    from django.core.wsgi import get_wsgi_application
+ModuleNotFoundError: No module named 'django'
+[UID:4988][2384477] Child process with pid: 2392120 was killed by signal: 15, core dumped: no
+Traceback (most recent call last):
+  File "/home/michbel1/mich-bello/passenger_wsgi.py", line 5, in <module>
+    from portfolio.wsgi import application
+  File "/home/michbel1/mich-bello/portfolio/wsgi.py", line 12, in <module>
+    from django.core.wsgi import get_wsgi_application
+ModuleNotFoundError: No module named 'django'
+[UID:4988][2384477] Child process with pid: 2392122 was killed by signal: 15, core dumped: no
+Traceback (most recent call last):
+  File "/home/michbel1/mich-bello/passenger_wsgi.py", line 5, in <module>
+    from portfolio.wsgi import application
+  File "/home/michbel1/mich-bello/portfolio/wsgi.py", line 12, in <module>
+    from django.core.wsgi import get_wsgi_application
+ModuleNotFoundError: No module named 'django'
+[UID:4988][2392079] Child process with pid: 2392137 was killed by signal: 15, core dumped: no
+Traceback (most recent call last):
+  File "/home/michbel1/mich-bello/passenger_wsgi.py", line 5, in <module>
+    from portfolio.wsgi import application
+  File "/home/michbel1/mich-bello/portfolio/wsgi.py", line 12, in <module>
+    from django.core.wsgi import get_wsgi_application
+ModuleNotFoundError: No module named 'django'
+[UID:4988][2392079] Child process with pid: 2392185 was killed by signal: 15, core dumped: no
+Traceback (most recent call last):
+  File "/home/michbel1/mich-bello/passenger_wsgi.py", line 5, in <module>
+    from portfolio.wsgi import application
+  File "/home/michbel1/mich-bello/portfolio/wsgi.py", line 12, in <module>
+    from django.core.wsgi import get_wsgi_application
+ModuleNotFoundError: No module named 'django'
+[UID:4988][2384477] Child process with pid: 2392715 was killed by signal: 15, core dumped: no
+Traceback (most recent call last):
+  File "/home/michbel1/mich-bello/passenger_wsgi.py", line 5, in <module>
+    from portfolio.wsgi import application
+  File "/home/michbel1/mich-bello/portfolio/wsgi.py", line 12, in <module>
+    from django.core.wsgi import get_wsgi_application
+ModuleNotFoundError: No module named 'django'
+[UID:4988][2384477] Child process with pid: 2392729 was killed by signal: 15, core dumped: no
+Traceback (most recent call last):
+  File "/home/michbel1/mich-bello/passenger_wsgi.py", line 5, in <module>
+    from portfolio.wsgi import application
+  File "/home/michbel1/mich-bello/portfolio/wsgi.py", line 12, in <module>
+    from django.core.wsgi import get_wsgi_application
+ModuleNotFoundError: No module named 'django'
+[UID:4988][2392079] Child process with pid: 2396145 was killed by signal: 15, core dumped: no
+Traceback (most recent call last):
+  File "/home/michbel1/mich-bello/passenger_wsgi.py", line 5, in <module>
+    from portfolio.wsgi import application
+  File "/home/michbel1/mich-bello/portfolio/wsgi.py", line 12, in <module>
+    from django.core.wsgi import get_wsgi_application
+ModuleNotFoundError: No module named 'django'
+Traceback (most recent call last):
+  File "/home/michbel1/mich-bello/passenger_wsgi.py", line 5, in <module>
+    from portfolio.wsgi import application
+  File "/home/michbel1/mich-bello/portfolio/wsgi.py", line 12, in <module>
+    from django.core.wsgi import get_wsgi_application
+ModuleNotFoundError: No module named 'django'
+[UID:4988][2464491] Child process with pid: 2464539 was killed by signal: 15, core dumped: no
+Traceback (most recent call last):
+  File "/home/michbel1/mich-bello/passenger_wsgi.py", line 5, in <module>
+    from portfolio.wsgi import application
+  File "/home/michbel1/mich-bello/portfolio/wsgi.py", line 12, in <module>
+    from django.core.wsgi import get_wsgi_application
+ModuleNotFoundError: No module named 'django'
+[UID:4988][2464491] Child process with pid: 2490371 was killed by signal: 15, core dumped: no
+Traceback (most recent call last):
+  File "/home/michbel1/mich-bello/passenger_wsgi.py", line 5, in <module>
+    from portfolio.wsgi import application
+  File "/home/michbel1/mich-bello/portfolio/wsgi.py", line 12, in <module>
+    from django.core.wsgi import get_wsgi_application
+ModuleNotFoundError: No module named 'django'
+Traceback (most recent call last):
+  File "/home/michbel1/mich-bello/passenger_wsgi.py", line 5, in <module>
+    from portfolio.wsgi import application
+  File "/home/michbel1/mich-bello/portfolio/wsgi.py", line 12, in <module>
+    from django.core.wsgi import get_wsgi_application
+ModuleNotFoundError: No module named 'django'
+[UID:4988][2553530] Child process with pid: 2553552 was killed by signal: 15, core dumped: no
+Email sending failed: [Errno 99] Cannot assign requested address

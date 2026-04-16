@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% if profile %}{{ profile.name }} - Portfolio{% else %}My Portfolio{% endif %}{% endblock %}</title>
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+            --gradient: linear-gradient(135deg, #667eea, #764ba2);
+            --sidebar-width: 260px;
+            --sidebar-collapsed-width: 80px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; line-height: 1.6; overflow-x: hidden; background: #fff; transition: margin-left 0.3s ease; }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: var(--sidebar-width);
+            height: 100vh;
+            background: var(--gradient);
+            color: white;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            overflow-y: auto;
+            padding-top: 90px;
+        }
+        .sidebar.mobile-open { transform: translateX(0); }
+        .sidebar.collapsed { width: var(--sidebar-collapsed-width); }
+
+        .sidebar a { color: rgba(255,255,255,0.8); text-decoration: none; display: block; padding: 0.75rem 1.5rem; transition: 0.3s; border-radius: 8px; }
+        .sidebar a:hover { color: white; background: rgba(255,255,255,0.1); }
+
+        /* Sidebar Toggle Button */
+        .sidebar-toggle {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1100;
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            background: var(--gradient);
+            color: #fff;
+            border: none;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Main content */
+        .main-content { margin-left: var(--sidebar-width); transition: margin-left 0.3s ease; }
+        body.sidebar-collapsed .main-content { margin-left: var(--sidebar-collapsed-width); }
+
+        /* Mobile overlay */
+        #sidebarOverlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.4); display: none; z-index: 1050;
+        }
+        #sidebarOverlay.show { display: block; }
+
+        /* Floating Background & Elements (from your original code) */
+        .animated-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -2; background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab); background-size: 400% 400%; animation: gradient 15s ease infinite; }
+        @keyframes gradient { 0% { background-position:0% 50% } 50% { background-position:100% 50% } 100% { background-position:0% 50% } }
+        .floating-elements { position: fixed; top:0; left:0; width:100%; height:100%; z-index:-1; overflow:hidden; }
+        .floating-element { position:absolute; background: rgba(255,255,255,0.1); border-radius:50%; animation: float 6s ease-in-out infinite; }
+        .floating-element:nth-child(1){ width:80px; height:80px; top:20%; left:10%; animation-delay:0s; }
+        .floating-element:nth-child(2){ width:120px; height:120px; top:60%; left:80%; animation-delay:2s; }
+        .floating-element:nth-child(3){ width:60px; height:60px; top:80%; left:20%; animation-delay:4s; }
+        @keyframes float { 0%,100%{transform:translateY(0) rotate(0deg);} 50%{transform:translateY(-20px) rotate(180deg);} }
+    </style>
+
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg"></div>
+    
+    <!-- Floating Elements -->
+    <div class="floating-elements">
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+    </div>
+
+    <!-- Sidebar -->
+    <!--div class="sidebar" id="sidebar">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'about' %}">About</a>
+        <a href="{% url 'project_list' %}">Projects</a>
+        <a href="{% url 'blog:post_list' %}">Blog</a>
+        <a href="{% url 'contact' %}">Contact</a>
+    </div>
+    <div id="sidebarOverlay"></div-->
+
+    <!-- Sidebar Toggle -->
+    <button class="sidebar-toggle" id="sidebarToggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-light fixed-top bg-transparent">
+            <div class="container">
+                <a class="navbar-brand fw-bold fs-3 animated-text" href="{% url 'home' %}">
+                    {% if profile %}{{ profile.name }}{% else %}Portfolio{% endif %}
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">About</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'project_list' %}">Projects</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'blog:post_list' %}">Blog</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'contact' %}">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Messages -->
+        {% if messages %}
+        <div class="container mt-5 pt-5">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show mt-3 glass-effect">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Content Block -->
+        <main>
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6">
+                    <h5 class="animated-text">{% if profile %}{{ profile.name }}{% else %}My Portfolio{% endif %}</h5>
+                    <p class="text-muted">{% if profile %}{{ profile.title }}{% else %}Full Stack Developer{% endif %}</p>
+                </div>
+                <div class="col-lg-6 text-lg-end">
+                    <div class="social-links">
+                        {% if profile and profile.github_url %}<a href="{{ profile.github_url }}" class="text-white me-3 social-icon"><i class="fab fa-github fa-lg"></i></a>{% endif %}
+                        {% if profile and profile.linkedin_url %}<a href="{{ profile.linkedin_url }}" class="text-white me-3 social-icon"><i class="fab fa-linkedin fa-lg"></i></a>{% endif %}
+                        {% if profile and profile.twitter_url %}<a href="{{ profile.twitter_url }}" class="text-white social-icon"><i class="fab fa-twitter fa-lg"></i></a>{% endif %}
+                    </div>
+                    <p class="text-muted mt-3">&copy; {% now "Y" %} {% if profile %}{{ profile.name }}{% else %}My Portfolio{% endif %}. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Sidebar toggle
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+        sidebarToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('mobile-open');
+            overlay.classList.toggle('show');
+        });
+        overlay.addEventListener('click', () => {
+            sidebar.classList.remove('mobile-open');
+            overlay.classList.remove('show');
+        });
+    </script>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

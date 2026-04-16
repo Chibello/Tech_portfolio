@@ -1,0 +1,471 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+/* Remove old navbar spacing since we have sidebar now */
+    .hero-section {
+        padding-top: 0 !important;
+        margin-top: 0 !important;
+        min-height: 100vh !important;
+    }
+    
+    /* Adjust hero content for sidebar layout */
+    .hero-content {
+        margin-left: 0;
+    }
+    
+    /* Ensure content doesn't get hidden behind sidebar */
+    .container {
+        position: relative;
+        z-index: 1;
+    }
+</style>
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-bg-pattern"></div>
+    <div class="container">
+        <div class="row align-items-center min-vh-100">
+            <div class="col-lg-6">
+                <div class="hero-content text-white">
+                    <!-- Your existing hero content remains the same -->
+                    <div class="mb-4">
+                        <span class="badge bg-light text-primary px-3 py-2 rounded-pill animate__animated animate__fadeInDown">
+                            <i class="fas fa-star me-2"></i>Available for Freelance
+                        </span>
+                    </div>
+                    
+                    <h1 class="display-3 fw-bold mb-4 animate__animated animate__fadeInUp">
+                        Hi, I'm <span class="animated-text">{{ profile.name|default:"Your Name" }}</span>
+                    </h1>
+                    
+                    <!-- Rest of your hero content -->
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Rest of your sections remain the same -->
+{% endblock %}
+
+<!-- Hero Section with Advanced Animations -->
+<section class="hero-section">
+    <div class="hero-bg-pattern"></div>
+    <div class="container">
+        <div class="row align-items-center min-vh-100">
+            <div class="col-lg-6">
+                <div class="hero-content text-white">
+                    <div class="mb-4">
+                        <span class="badge bg-light text-primary px-3 py-2 rounded-pill animate__animated animate__fadeInDown">
+                            <i class="fas fa-star me-2"></i>Available for Freelance
+                        </span>
+                    </div>
+                    
+                    <h1 class="display-3 fw-bold mb-4 animate__animated animate__fadeInUp">
+                        Hi, I'm <span class="animated-text">{{ profile.name|default:"Your Name" }}</span>
+                    </h1>
+                    
+                    <h2 class="h1 mb-4 typewriter" data-text="{{ profile.title|default:'Full Stack Developer' }}"></h2>
+                    
+                    <p class="lead mb-5 animate__animated animate__fadeInUp animate__delay-1s">
+                        {{ profile.bio|default:"I create amazing digital experiences that blend beautiful design with cutting-edge technology. Let's build something extraordinary together." }}
+                    </p>
+                    
+                    <div class="hero-buttons animate__animated animate__fadeInUp animate__delay-2s">
+                        <a href="{% url 'project_list' %}" class="btn btn-animated me-3 mb-3">
+                            <i class="fas fa-rocket me-2"></i>View My Work
+                        </a>
+                        <a href="{% url 'contact' %}" class="btn btn-outline-light btn-animated mb-3">
+                            <i class="fas fa-paper-plane me-2"></i>Get In Touch
+                        </a>
+                    </div>
+                    
+                    <!-- Social Links with Animation -->
+                    <div class="social-hero mt-5 animate__animated animate__fadeInUp animate__delay-3s">
+                        {% if profile %}
+                        <a href="{{ profile.github_url }}" class="text-white me-4 social-icon" target="_blank">
+                            <i class="fab fa-github fa-2x"></i>
+                        </a>
+                        <a href="{{ profile.linkedin_url }}" class="text-white me-4 social-icon" target="_blank">
+                            <i class="fab fa-linkedin fa-2x"></i>
+                        </a>
+                        <a href="{{ profile.twitter_url }}" class="text-white social-icon" target="_blank">
+                            <i class="fab fa-twitter fa-2x"></i>
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="text-center animate__animated animate__fadeInRight">
+                    {% if profile and profile.profile_image %}
+                    <div class="profile-image-container">
+                        <img src="{{ profile.profile_image.url }}" alt="{{ profile.name }}" 
+                             class="img-fluid rounded-circle shadow-lg" 
+                             style="max-width: 500px; border: 8px solid rgba(255,255,255,0.2);">
+                        <div class="floating-orb orb-1"></div>
+                        <div class="floating-orb orb-2"></div>
+                        <div class="floating-orb orb-3"></div>
+                    </div>
+                    {% else %}
+                    <div class="profile-placeholder">
+                        <div class="animated-avatar">
+                            <i class="fas fa-user fa-8x text-white"></i>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator">
+        <div class="mouse">
+            <div class="wheel"></div>
+        </div>
+        <div class="arrow">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="section-padding bg-white">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-3 col-6 mb-4" data-aos="fade-up">
+                <div class="animated-card text-center py-4">
+                    <h3 class="display-4 fw-bold text-primary counter" data-count="{{ projects|length|default:'10' }}">0</h3>
+                    <p class="text-muted mb-0">Projects Completed</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="animated-card text-center py-4">
+                    <h3 class="display-4 fw-bold text-primary counter" data-count="{{ skills|length|default:'15' }}">0</h3>
+                    <p class="text-muted mb-0">Technologies</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="animated-card text-center py-4">
+                    <h3 class="display-4 fw-bold text-primary counter" data-count="2">0</h3>
+                    <p class="text-muted mb-0">Years Experience</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 mb-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="animated-card text-center py-4">
+                    <h3 class="display-4 fw-bold text-primary counter" data-count="5">0</h3>
+                    <p class="text-muted mb-0">Happy Clients</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Projects Section -->
+<section id="projects" class="section-padding" style="background: var(--gradient-3);">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="section-title display-4 fw-bold mb-3" data-aos="fade-up">Featured Projects</h2>
+                <p class="lead text-white mb-0" data-aos="fade-up" data-aos-delay="100">
+                    Some of my recent work that I'm particularly proud of
+                </p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            {% for project in projects %}
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="{{ forloop.counter0|add:200 }}">
+                <div class="project-card h-100">
+                    {% if project.image %}
+                    <div class="project-image" style="height: 250px; overflow: hidden;">
+                        <img src="{{ project.image.url }}" class="card-img-top w-100 h-100" alt="{{ project.title }}" 
+                             style="object-fit: cover;">
+                    </div>
+                    {% endif %}
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <span class="badge bg-primary">{{ project.get_project_type_display }}</span>
+                            {% if project.featured %}
+                            <span class="badge bg-warning text-dark">
+                                <i class="fas fa-star me-1"></i>Featured
+                            </span>
+                            {% endif %}
+                        </div>
+                        
+                        <h5 class="card-title text-dark mb-3">{{ project.title }}</h5>
+                        <p class="card-text text-muted mb-4">{{ project.description|truncatewords:20 }}</p>
+                        
+                        <div class="project-technologies mb-4">
+                            {% for tech in project.technologies.split|slice:":3" %}
+                            <span class="badge bg-light text-dark me-1">{{ tech }}</span>
+                            {% endfor %}
+                            {% if project.technologies.split|length > 3 %}
+                            <span class="badge bg-light text-dark">+{{ project.technologies.split|length|add:"-3" }}</span>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="project-actions">
+                            <a href="{% url 'project_detail' project.id %}" class="btn btn-primary btn-sm me-2">
+                                View Details
+                            </a>
+                            {% if project.project_url %}
+                            <a href="{{ project.project_url }}" target="_blank" class="btn btn-outline-primary btn-sm">
+                                Live Demo
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                <i class="fas fa-folder-open fa-4x text-white mb-3"></i>
+                <h3 class="text-white">No featured projects yet</h3>
+                <p class="text-white">Amazing projects are coming soon!</p>
+            </div>
+            {% endfor %}
+        </div>
+        
+        {% if projects %}
+        <div class="text-center mt-5" data-aos="fade-up">
+            <a href="{% url 'project_list' %}" class="btn btn-light btn-animated">
+                <i class="fas fa-eye me-2"></i>View All Projects
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Skills Section with Animated Bars -->
+<section id="skills" class="section-padding bg-white">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="section-title display-4 fw-bold mb-3" data-aos="fade-up">Skills & Technologies</h2>
+                <p class="lead text-muted" data-aos="fade-up" data-aos-delay="100">
+                    Technologies I work with to bring ideas to life
+                </p>
+            </div>
+        </div>
+        
+        <div class="row">
+            {% for skill in skills %}
+            <div class="col-lg-6 mb-4" data-aos="fade-right" data-aos-delay="{{ forloop.counter0|add:200 }}">
+                <div class="skill-item">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="fw-semibold text-dark">
+                            <i class="fas fa-{{ skill.icon_class|default:'code' }} me-2 text-primary"></i>
+                            {{ skill.name }}
+                        </span>
+                        <span class="text-muted">{{ skill.proficiency }}%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: {{ skill.proficiency }}%"
+                             data-aos="fade-left" data-aos-delay="{{ forloop.counter0|add:400 }}">
+                            {{ skill.proficiency }}%
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                <i class="fas fa-code fa-4x text-muted mb-3"></i>
+                <h3 class="text-muted">Skills coming soon</h3>
+                <p class="text-muted">I'm constantly learning and adding new technologies!</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section with Parallax -->
+<section class="section-padding position-relative" style="background: var(--gradient-2);">
+    <div class="parallax" data-speed="0.5"></div>
+    <div class="container position-relative">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="display-4 fw-bold text-white mb-4" data-aos="fade-up">
+                    Ready to Start Your Project?
+                </h2>
+                <p class="lead text-white mb-5" data-aos="fade-up" data-aos-delay="100">
+                    Let's work together to bring your ideas to life. I'm just a message away!
+                </p>
+                <div class="cta-buttons" data-aos="fade-up" data-aos-delay="200">
+                    <a href="{% url 'contact' %}" class="btn btn-light btn-animated me-3">
+                        <i class="fas fa-paper-plane me-2"></i>Get In Touch
+                    </a>
+                    <a href="{% url 'project_list' %}" class="btn btn-outline-light btn-animated">
+                        <i class="fas fa-briefcase me-2"></i>View My Work
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .profile-image-container {
+        position: relative;
+        display: inline-block;
+    }
+    
+    .floating-orb {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.3);
+        animation: float-orb 3s ease-in-out infinite;
+    }
+    
+    .orb-1 {
+        width: 30px;
+        height: 30px;
+        top: 20%;
+        right: 10%;
+        animation-delay: 0s;
+    }
+    
+    .orb-2 {
+        width: 20px;
+        height: 20px;
+        bottom: 30%;
+        left: 5%;
+        animation-delay: 1s;
+    }
+    
+    .orb-3 {
+        width: 25px;
+        height: 25px;
+        top: 60%;
+        right: 20%;
+        animation-delay: 2s;
+    }
+    
+    @keyframes float-orb {
+        0%, 100% { transform: translateY(0px) scale(1); }
+        50% { transform: translateY(-20px) scale(1.1); }
+    }
+    
+    .animated-avatar {
+        width: 400px;
+        height: 400px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 8px solid rgba(255, 255, 255, 0.2);
+        animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+        0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4); }
+        70% { box-shadow: 0 0 0 30px rgba(255, 255, 255, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+    }
+    
+    .scroll-indicator {
+        position: absolute;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        text-align: center;
+        color: white;
+    }
+    
+    .mouse {
+        width: 24px;
+        height: 40px;
+        border: 2px solid white;
+        border-radius: 12px;
+        margin: 0 auto 8px;
+        position: relative;
+    }
+    
+    .wheel {
+        width: 4px;
+        height: 8px;
+        background: white;
+        border-radius: 2px;
+        position: absolute;
+        top: 8px;
+        left: 50%;
+        transform: translateX(-50%);
+        animation: scroll 2s infinite;
+    }
+    
+    @keyframes scroll {
+        0% { transform: translateX(-50%) translateY(0); opacity: 1; }
+        100% { transform: translateX(-50%) translateY(16px); opacity: 0; }
+    }
+    
+    .arrow span {
+        display: block;
+        width: 10px;
+        height: 10px;
+        border-bottom: 2px solid white;
+        border-right: 2px solid white;
+        transform: rotate(45deg);
+        margin: -5px;
+        animation: arrow 2s infinite;
+    }
+    
+    .arrow span:nth-child(2) { animation-delay: -0.2s; }
+    .arrow span:nth-child(3) { animation-delay: -0.4s; }
+    
+    @keyframes arrow {
+        0% { opacity: 0; transform: rotate(45deg) translate(-10px, -10px); }
+        50% { opacity: 1; }
+        100% { opacity: 0; transform: rotate(45deg) translate(10px, 10px); }
+    }
+    
+    .social-hero .social-icon {
+        transition: all 0.3s ease;
+    }
+    
+    .social-hero .social-icon:hover {
+        transform: translateY(-5px) scale(1.2);
+        color: var(--accent-color) !important;
+    }
+</style>
+
+<script>
+    // Counter animation
+    document.addEventListener('DOMContentLoaded', function() {
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200;
+        
+        counters.forEach(counter => {
+            const updateCount = () => {
+                const target = +counter.getAttribute('data-count');
+                const count = +counter.innerText;
+                const increment = target / speed;
+                
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + increment);
+                    setTimeout(updateCount, 1);
+                } else {
+                    counter.innerText = target;
+                }
+            };
+            
+            // Start counter when element is in view
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        updateCount();
+                        observer.unobserve(entry.target);
+                    }
+                });
+            });
+            
+            observer.observe(counter);
+        });
+    });
+</script>
+{% endblock %}
+

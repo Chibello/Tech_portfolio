@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile - {{ profile.name }}{% endblock %}
+
+{% block content %}
+<style>
+    .profile-container {
+        min-height: 100vh;
+        padding: 100px 0 50px;
+        background: var(--gradient);
+    }
+    
+    .profile-card {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(20px);
+        border-radius: 20px;
+        padding: 3rem;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    .profile-header {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+    
+    .profile-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 3rem;
+    }
+    
+    .stat-card {
+        background: rgba(255, 255, 255, 0.8);
+        padding: 1.5rem;
+        border-radius: 15px;
+        text-align: center;
+        border: 1px solid rgba(0, 0, 0, 0.1);
+    }
+    
+    .stat-number {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--primary-color);
+        margin-bottom: 0.5rem;
+    }
+    
+    .profile-actions {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+</style>
+
+<div class="profile-container">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <h1 class="display-5 fw-bold text-dark mb-3">User Profile</h1>
+                        <p class="lead text-muted">Welcome back, {{ user.username }}!</p>
+                    </div>
+                    
+                    <div class="profile-stats">
+                        <div class="stat-card">
+                            <div class="stat-number">{{ user.date_joined|date:"M Y" }}</div>
+                            <div class="text-muted">Member Since</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">{{ user.last_login|date:"M d, Y" }}</div>
+                            <div class="text-muted">Last Login</div>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-actions">
+                        <a href="{% url 'admin:index' %}" class="btn btn-primary btn-lg">
+                            <i class="fas fa-cog me-2"></i>Admin Panel
+                        </a>
+                        <a href="{% url 'logout' %}" class="btn btn-outline-primary btn-lg">
+                            <i class="fas fa-sign-out-alt me-2"></i>Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

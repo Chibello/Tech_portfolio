@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">Hi, I'm {% if profile %}{{ profile.name }}{% else %}Your Name{% endif %}</h1>
+                <p class="lead mb-4">{% if profile %}{{ profile.title }}{% else %}Full Stack Developer{% endif %}</p>
+                <p class="mb-4">{% if profile %}{{ profile.bio|truncatewords:30 }}{% else %}Passionate about creating amazing web experiences.{% endif %}</p>
+                <div class="hero-buttons">
+                    <a href="{% url 'project_list' %}" class="btn btn-light btn-lg me-3">View My Work</a>
+                    <a href="{% url 'contact' %}" class="btn btn-outline-light btn-lg">Get In Touch</a>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                {% if profile and profile.profile_image %}
+                <img src="{{ profile.profile_image.url }}" alt="{{ profile.name }}" class="img-fluid rounded-circle" style="max-width: 400px;">
+                {% else %}
+                <div class="bg-light rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 400px; height: 400px;">
+                    <i class="fas fa-user fa-10x text-muted"></i>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Projects -->
+<section id="projects" class="section-padding bg-light">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="display-5 fw-bold mb-3">Featured Projects</h2>
+                <p class="lead text-muted">Here are some of my recent projects that I'm proud of</p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            {% for project in projects %}
+            <div class="col-lg-4 col-md-6">
+                <div class="card project-card">
+                    {% if project.image %}
+                    <img src="{{ project.image.url }}" class="card-img-top" alt="{{ project.title }}" style="height: 200px; object-fit: cover;">
+                    {% endif %}
+                    <div class="card-body">
+                        <span class="badge bg-primary mb-2">{{ project.get_project_type_display }}</span>
+                        <h5 class="card-title">{{ project.title }}</h5>
+                        <p class="card-text text-muted">{{ project.description|truncatewords:20 }}</p>
+                        <p class="text-muted small"><i class="fas fa-code me-1"></i>{{ project.technologies }}</p>
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <a href="{% url 'project_detail' project.id %}" class="btn btn-primary btn-sm">View Details</a>
+                        {% if project.project_url %}
+                        <a href="{{ project.project_url }}" class="btn btn-outline-primary btn-sm">Live Demo</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <p class="text-muted">No featured projects yet. Check back soon!</p>
+            </div>
+            {% endfor %}
+        </div>
+        
+        {% if projects %}
+        <div class="text-center mt-5">
+            <a href="{% url 'project_list' %}" class="btn btn-outline-primary btn-lg">View All Projects</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Skills Section -->
+<section id="skills" class="section-padding">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="display-5 fw-bold mb-3">Skills & Technologies</h2>
+                <p class="lead text-muted">Technologies I work with</p>
+            </div>
+        </div>
+        
+        <div class="row">
+            {% for skill in skills %}
+            <div class="col-lg-6">
+                <div class="skill-item mb-4">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="fw-semibold">{{ skill.name }}</span>
+                        <span class="text-muted">{{ skill.proficiency }}%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: {{ skill.proficiency }}%"></div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <p class="text-muted">Skills will be added soon.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="bg-primary text-white section-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="display-6 fw-bold mb-4">Interested in working together?</h2>
+                <p class="lead mb-4">I'm always open to discussing new opportunities and interesting projects.</p>
+                <a href="{% url 'contact' %}" class="btn btn-light btn-lg">Get In Touch</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

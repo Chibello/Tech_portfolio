@@ -1,0 +1,187 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ project.title }} - {{ profile.name }}{% endblock %}
+
+{% block content %}
+<!-- Project Hero -->
+<section class="bg-light section-padding" style="padding-top: 120px;">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <nav aria-label="breadcrumb" class="mb-4">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+                        <li class="breadcrumb-item"><a href="{% url 'project_list' %}">Projects</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ project.title }}</li>
+                    </ol>
+                </nav>
+                
+                <div class="d-flex flex-wrap gap-2 mb-4">
+                    <span class="badge bg-{% if project.project_type == 'web' %}primary{% elif project.project_type == 'mobile' %}success{% elif project.project_type == 'data' %}info{% else %}secondary{% endif %} fs-6">
+                        {{ project.get_project_type_display }}
+                    </span>
+                    {% if project.featured %}
+                    <span class="badge bg-warning text-dark fs-6">Featured</span>
+                    {% endif %}
+                </div>
+                
+                <h1 class="display-5 fw-bold mb-4">{{ project.title }}</h1>
+                
+                <div class="d-flex flex-wrap gap-3 align-items-center mb-4">
+                    {% if project.project_url %}
+                    <a href="{{ project.project_url }}" target="_blank" class="btn btn-primary">
+                        <i class="fas fa-external-link-alt me-2"></i>Live Demo
+                    </a>
+                    {% endif %}
+                    {% if project.github_url %}
+                    <a href="{{ project.github_url }}" target="_blank" class="btn btn-outline-dark">
+                        <i class="fab fa-github me-2"></i>View Code
+                    </a>
+                    {% endif %}
+                    {% if project.start_date %}
+                    <span class="text-muted">
+                        <i class="fas fa-calendar me-1"></i>
+                        {{ project.start_date|date:"M Y" }}
+                        {% if project.end_date %} - {{ project.end_date|date:"M Y" }}{% endif %}
+                    </span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Project Content -->
+<section class="section-padding">
+    <div class="container">
+        <div class="row">
+            <!-- Main Content -->
+            <div class="col-lg-8">
+                {% if project.image %}
+                <div class="mb-5">
+                    <img src="{{ project.image.url }}" alt="{{ project.title }}" class="img-fluid rounded shadow-sm">
+                </div>
+                {% endif %}
+                
+                <div class="card border-0 shadow-sm mb-5">
+                    <div class="card-body p-4">
+                        <h3 class="h4 mb-4">About This Project</h3>
+                        {% if project.detailed_description %}
+                            {{ project.detailed_description|linebreaks }}
+                        {% else %}
+                            <p class="text-muted">{{ project.description }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <!-- Technologies Used -->
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <h3 class="h4 mb-4">Technologies Used</h3>
+                        <div class="d-flex flex-wrap gap-2">
+                            {% for tech in project.technologies.split %}
+                            <span class="badge bg-light text-dark border fs-6 py-2 px-3">
+                                <i class="fas fa-code me-1"></i>{{ tech }}
+                            </span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sidebar -->
+            <div class="col-lg-4">
+                <div class="sticky-top" style="top: 100px;">
+                    <!-- Project Info Card -->
+                    <div class="card border-0 shadow-sm mb-4">
+                        <div class="card-body p-4">
+                            <h4 class="h5 mb-4">Project Details</h4>
+                            
+                            <div class="mb-3">
+                                <strong class="text-muted">Type:</strong>
+                                <span class="float-end">{{ project.get_project_type_display }}</span>
+                            </div>
+                            
+                            {% if project.start_date %}
+                            <div class="mb-3">
+                                <strong class="text-muted">Duration:</strong>
+                                <span class="float-end">
+                                    {{ project.start_date|date:"M Y" }}
+                                    {% if project.end_date %}
+                                    - {{ project.end_date|date:"M Y" }}
+                                    {% else %}
+                                    - Present
+                                    {% endif %}
+                                </span>
+                            </div>
+                            {% endif %}
+                            
+                            <div class="mb-3">
+                                <strong class="text-muted">Status:</strong>
+                                <span class="float-end">
+                                    {% if project.featured %}
+                                    <span class="badge bg-success">Featured</span>
+                                    {% else %}
+                                    <span class="badge bg-secondary">Active</span>
+                                    {% endif %}
+                                </span>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <strong class="text-muted">Last Updated:</strong>
+                                <span class="float-end">{{ project.updated_at|date:"M d, Y" }}</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Action Buttons -->
+                    <div class="d-grid gap-2">
+                        {% if project.project_url %}
+                        <a href="{{ project.project_url }}" target="_blank" class="btn btn-primary">
+                            <i class="fas fa-external-link-alt me-2"></i>Visit Live Site
+                        </a>
+                        {% endif %}
+                        {% if project.github_url %}
+                        <a href="{{ project.github_url }}" target="_blank" class="btn btn-outline-dark">
+                            <i class="fab fa-github me-2"></i>View on GitHub
+                        </a>
+                        {% endif %}
+                        <a href="{% url 'contact' %}?subject=Inquiry about {{ project.title }}" 
+                           class="btn btn-outline-primary">
+                            <i class="fas fa-envelope me-2"></i>Discuss Project
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Related Projects -->
+        {% if related_projects %}
+        <div class="row mt-5">
+            <div class="col-12">
+                <h3 class="h4 mb-4">Related Projects</h3>
+                <div class="row g-4">
+                    {% for related_project in related_projects %}
+                    <div class="col-md-4">
+                        <div class="card project-card h-100">
+                            {% if related_project.image %}
+                            <img src="{{ related_project.image.url }}" class="card-img-top" 
+                                 alt="{{ related_project.title }}" style="height: 200px; object-fit: cover;">
+                            {% endif %}
+                            <div class="card-body">
+                                <h5 class="card-title">{{ related_project.title }}</h5>
+                                <p class="card-text text-muted small">{{ related_project.description|truncatewords:15 }}</p>
+                                <a href="{% url 'project_detail' related_project.id %}" class="btn btn-primary btn-sm">
+                                    View Project
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
